@@ -1,0 +1,208 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1a1a2e, #000);
+  font-family: Arial, sans-serif;
+}
+
+
+.wrapper {
+  width: 90%;
+  max-width: 400px;
+}
+
+.container {
+   display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+  backdrop-filter: blur(12px); 
+  height: auto; 
+  max-width: 400px;
+  margin: auto;
+}
+
+.signin {
+  flex: 1;
+  padding: 20px;
+}
+.signup {
+  flex: 1;
+  padding: 10px;
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 30px;
+  text-decoration: underline;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 25px;
+  background: #007bff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  width: 110px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.btn:hover {
+  background: #0056b3;
+  transform: scale(1.01);
+}
+
+p {
+  text-align: center;
+  margin-top: 15px;
+}
+a {
+  color: #e9eaeb;
+  
+  
+}
+
+.input-box {
+  position: relative;
+  margin: 10px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px 15px 10px 35px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  font-size: 14px;
+  color: aliceblue;
+}
+
+.input-box span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+.input-box > span:first-child {
+  left: 10px; /* lock icon */
+}
+
+
+
+.togglePassword {
+  position: absolute;
+  right: 10px; /* eye icon right side */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+}
+
+.social-login {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-login p {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.social-icons a:nth-child(1) { background: #db4437; } /* Google */
+.social-icons a:nth-child(2) { background: #4267B2; } /* Facebook */
+.social-icons a:nth-child(3) { background: #1DA1F2; } /* Twitter */
+.social-icons a:nth-child(4) { background: #0077b5; } /* LinkedIn */
+
+
+/* Small phones */
+@media (max-width: 480px) {
+  .wrapper { width: 95%; max-width: 360px; }
+  .container { flex-direction: column; padding: 20px; gap: 12px; max-width: 360px; }
+  .signin, .signup { padding: 12px 0; }
+  h1 { font-size: 22px; margin-bottom: 14px; }
+  form { gap: 8px; }
+  .input-box input { padding: 10px 12px 10px 40px; font-size: 14px; }
+  .input-box > span:first-child { left: 12px; }
+  .icon-left { padding: 12px 20px; margin-left: -50px; font-size: 18px; }
+  .togglePassword { right: 8px; font-size: 16px; }
+  .btn { width: 100%; padding: 8px 12px; border-radius: 20px; font-size: 15px; }
+  .social-icons a { width: 36px; height: 36px; font-size: 16px; }
+}
+
+/* Large phones / small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .wrapper { max-width: 520px; width: 92%; }
+  .container { flex-direction: row; gap: 16px; padding: 28px; max-width: 520px; }
+  .signin, .signup { padding: 16px; }
+  h1 { font-size: 26px; }
+  .input-box input { padding: 10px 14px 10px 40px; font-size: 15px; }
+  .btn { width: 120px; }
+}
+
+/* Tablets (iPad portrait/landscape) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .wrapper { max-width: 720px; width: 85%; }
+  .container { padding: 36px; gap: 20px; max-width: 720px; }
+  h1 { font-size: 28px; }
+  .input-box input { padding: 12px 16px 12px 45px; font-size: 15px; }
+  .btn { width: 110px; }
+}
+
+/* Desktops / large screens */
+@media (min-width: 1025px) {
+  .wrapper { max-width: 900px; width: 60%; }
+  .container { padding: 48px; gap: 24px; }
+  h1 { font-size: 32px; }
+}
+
+/* Orientation tweak for small screens in landscape */
+@media (max-width: 480px) and (orientation: landscape) {
+  body { align-items: flex-start; padding-top: 18px; }
+  .container { max-width: 640px; }
+}
+
+
+
